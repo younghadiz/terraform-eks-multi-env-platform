@@ -24,7 +24,7 @@ public_subnets = [
 
 cluster_endpoint_public_access_cidrs = [
   "162.156.99.247/32", # change this to your laptop internet public IP address (https://whatismyipaddress.com/)
-  "198.51.100.20/32"   #needs to change to CICD OR Jenkins/DigitalOcean public IP
+  "198.51.100.20/32"   #needs to change to CICD OR Jenkins/DigitalOcean public IP 
 ]
 
 node_instance_types = ["t3.medium"]
