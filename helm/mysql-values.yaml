@@ -1,0 +1,28 @@
+global:
+  security:
+    allowInsecureImages: true
+
+image:
+  registry: docker.io
+  repository: bitnamilegacy/mysql
+  tag: 9.4.0-debian-12-r1
+
+architecture: replication
+
+primary:
+  persistence:
+    enabled: true
+    storageClass: gp3
+
+  nodeSelector:
+    workload: stateful-and-platform
+
+secondary:
+  replicaCount: 2
+
+  persistence:
+    enabled: true
+    storageClass: gp3
+
+  nodeSelector:
+    workload: stateful-and-platform
