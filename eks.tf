@@ -5,6 +5,9 @@ module "eks" {
   name               = local.cluster_name
   kubernetes_version = var.kubernetes_version
 
+  iam_role_name            = "${var.environment}-eks-cluster-role"
+  iam_role_use_name_prefix = false
+
   endpoint_public_access  = true
   endpoint_private_access = true
 
@@ -51,7 +54,8 @@ module "eks" {
 
   eks_managed_node_groups = {
     general = {
-      name = "${local.cluster_name}-general"
+      name            = "${var.environment}-general"
+      use_name_prefix = false
 
       ami_type = "AL2023_x86_64_STANDARD"
 
@@ -63,6 +67,9 @@ module "eks" {
       max_size     = 3
       desired_size = 3
 
+      iam_role_name            = "${var.environment}-eks-node-role"
+      iam_role_use_name_prefix = false
+
       labels = {
         workload = "stateful-and-platform"
       }
@@ -71,13 +78,16 @@ module "eks" {
 
   fargate_profiles = {
     java_app = {
-      name = "${local.cluster_name}-java-app"
+      name = "${var.environment}-java-app"
 
       subnet_ids = module.vpc.private_subnets
 
       selectors = [{
         namespace = "my-app"
       }]
+
+      iam_role_name            = "${var.environment}-fargate-role"
+      iam_role_use_name_prefix = false
     }
   }
 

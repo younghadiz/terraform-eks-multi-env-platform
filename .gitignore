@@ -52,3 +52,8 @@ id_ed25519
 # IMPORTANT:
 # Commit .terraform.lock.hcl
 !.terraform.lock.hcl
+
+## Ignore all .tfvars files, which are likely to contain sensitive data, such as
+## password, private keys, and other secrets. These should not be tracked by git.
+bootstrap/backend-state/terraform.tfvars
+.tfvars

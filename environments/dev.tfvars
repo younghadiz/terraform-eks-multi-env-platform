@@ -7,7 +7,7 @@ vpc_cidr = "10.10.0.0/16"
 availability_zones = [
   "ca-central-1a",
   "ca-central-1b",
-  "ca-central-1c"
+  "ca-central-1d"
 ]
 
 private_subnets = [
@@ -24,7 +24,7 @@ public_subnets = [
 
 cluster_endpoint_public_access_cidrs = [
   "162.156.99.247/32", # change this to your laptop internet public IP address (https://whatismyipaddress.com/)
-  "198.51.100.20/32"   #needs to change to CICD OR Jenkins/DigitalOcean public IP
+  "159.89.124.116/32"  #needs to change to CICD OR Jenkins/DigitalOcean public IP
 ]
 
 node_instance_types = ["t3.medium"]
