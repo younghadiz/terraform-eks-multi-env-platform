@@ -65,21 +65,27 @@ RUN curl -fsSLo /usr/local/bin/kubectl \
     rm -f /tmp/kubectl.sha256 && \
     kubectl version --client
 
+# ---------------------------------------------------------
 # Helm
-RUN curl -fsSLo /tmp/helm.tar.gz \
+# ---------------------------------------------------------
+
+RUN curl -fsSLo \
+      "/tmp/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
       "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" && \
-    curl -fsSLo /tmp/helm.sha256 \
+    curl -fsSLo \
+      /tmp/helm.sha256 \
       "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz.sha256sum" && \
     cd /tmp && \
     sha256sum -c helm.sha256 && \
-    tar -xzf /tmp/helm.tar.gz \
+    tar -xzf \
+      "/tmp/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
       -C /tmp && \
     mv \
       /tmp/linux-amd64/helm \
       /usr/local/bin/helm && \
     rm -rf \
       /tmp/linux-amd64 \
-      /tmp/helm.tar.gz \
+      "/tmp/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
       /tmp/helm.sha256 && \
     helm version --short
 
