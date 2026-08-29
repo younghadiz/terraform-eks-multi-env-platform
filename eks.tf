@@ -22,33 +22,23 @@ module "eks" {
 
   addons = {
     coredns = {
-      most_recent = true
+      addon_version = "v1.14.3-eksbuild.14"
     }
 
     kube-proxy = {
-      most_recent = true
+      addon_version = "v1.35.3-eksbuild.21"
     }
 
     vpc-cni = {
-      most_recent    = true
-      before_compute = true
+      addon_version = "v1.23.0-eksbuild.1"
     }
 
     eks-pod-identity-agent = {
-      most_recent    = true
-      before_compute = true
+      addon_version = "v1.4.0-eksbuild.1"
     }
 
     aws-ebs-csi-driver = {
-      most_recent = true
-
-      pod_identity_association = [{
-        role_arn = (
-          module.aws_ebs_csi_pod_identity.iam_role_arn
-        )
-
-        service_account = "ebs-csi-controller-sa"
-      }]
+      addon_version = "v1.64.0-eksbuild.1"
     }
   }
 
