@@ -30,15 +30,25 @@ module "eks" {
     }
 
     vpc-cni = {
-      addon_version = "v1.23.0-eksbuild.1"
+      addon_version  = "v1.23.0-eksbuild.1"
+      before_compute = true
     }
 
     eks-pod-identity-agent = {
-      addon_version = "v1.4.0-eksbuild.1"
+      addon_version  = "v1.4.0-eksbuild.1"
+      before_compute = true
     }
 
     aws-ebs-csi-driver = {
       addon_version = "v1.64.0-eksbuild.1"
+
+      pod_identity_association = [{
+        role_arn = (
+          module.aws_ebs_csi_pod_identity.iam_role_arn
+        )
+
+        service_account = "ebs-csi-controller-sa"
+      }]
     }
   }
 
